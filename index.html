@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Calculadora de CNPJ Alfanumerico</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">CNPJ alfanumerico</p>
+        <h1>Calcule e valide o digito verificador no navegador</h1>
+        <p class="lead">
+          Cole a base com 12 caracteres para gerar o DV ou informe os 14
+          caracteres completos para validar o numero final.
+        </p>
+      </section>
+
+      <section class="card">
+        <label class="field" for="cnpj-input">
+          <span>Entrada do usuario</span>
+          <input
+            id="cnpj-input"
+            name="cnpj"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Ex: 2RYT8LHC0002"
+            aria-describedby="help-text"
+          />
+        </label>
+
+        <p id="help-text" class="help">
+          Aceita apenas letras e numeros. Separadores como ponto, barra e
+          hifen sao ignorados.
+        </p>
+
+        <div class="actions">
+          <button id="calculate-btn" type="button">Calcular</button>
+          <button id="copy-btn" type="button" class="secondary" disabled>
+            Copiar resultado
+          </button>
+        </div>
+
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+
+        <div class="result">
+          <div>
+            <span class="label">Resultado</span>
+            <strong id="result-value">-</strong>
+          </div>
+          <div>
+            <span class="label">Status</span>
+            <strong id="result-status">Aguardando entrada</strong>
+          </div>
+        </div>
+
+        <details class="details">
+          <summary>Como funciona</summary>
+          <ol>
+            <li>Normaliza a entrada e aceita 12 ou 14 caracteres.</li>
+            <li>Converte letras para valor ASCII menos 48, conforme a Receita.</li>
+            <li>Aplica o modulo 11 com pesos de 2 a 9 em duas etapas.</li>
+            <li>Se vier com 12 caracteres, gera os dois digitos finais.</li>
+            <li>Se vier com 14 caracteres, valida os digitos informados.</li>
+          </ol>
+        </details>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
